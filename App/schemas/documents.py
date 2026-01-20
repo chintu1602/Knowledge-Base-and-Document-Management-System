@@ -4,14 +4,14 @@ from datetime import datetime
 
 class DocumentCreate(BaseModel):
     title: str
-    description: Optional[str]=None
-    tag:Optional[str]=None
+    description: str
+    tag: str
 
 class DocumentResponse(BaseModel):
     id: int
     title: str
-    description: Optional[str]
-    tag: Optional[str]
+    description: str
+    tag: str
     created_at:datetime
 
     class Config:

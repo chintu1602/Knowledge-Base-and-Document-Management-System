@@ -1,0 +1,53 @@
+<html>
+    <head>
+        <title>Authentication</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+        <div class="back">
+            <div class="box">
+                <center><h2>Authentication</h2></center>
+                <div class="btn-box">
+                    <div id="btn"></div>
+                    <button type="button" class="toggle-btn" onclick="login()">Log In</button>
+                    <button type="button" class="toggle-btn" onclick="register()">Register</button>
+                </div>
+                <form id="login" class="inp" action="/auth/login" method='POST'>
+                    <input type="text" class="inp-field" id="username" name="username" placeholder="Username" required>
+                    <br>
+                    <input type="password" class="inp-field" id="password" name="password"placeholder="Enter Password" required>
+                    <br><br>
+                    <button type="submit" class="sub-btn">Log In</button>
+                    <br>
+                    <p>Don't have an account? <a href="javascript:void(0)" onclick = "register()">Register</a>
+                </form>
+
+                <form id="register" class="inp" action="/auth/register" method='POST'>
+                    <input type="text" class="inp-field" id="username" name="username" placeholder="Username" required>
+                    <br>
+                    <input type="password" class="inp-field" id="password" name="password"placeholder="Enter Password" required>
+                    <br><br>
+                    <button type="submit" class="sub-btn">Sign Up</button>
+                    <br>
+                    <p>Already have an account? <a href="javascript:void(0)" onclick = "login()">Login</a>
+                </form>
+            </div>           
+        </div>
+        <script>
+            var x = document.getElementById("login");
+            var y = document.getElementById("register");
+            var z = document.getElementById("btn");
+
+            function register(){
+                x.style.left = "-400px";
+                y.style.left = "50px";
+                z.style.left = "110px";
+            }
+            function login(){
+                x.style.left = "50px";
+                y.style.left = "450px";
+                z.style.left = "0";
+            }
+        </script>
+    </body>
+</html>
