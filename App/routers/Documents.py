@@ -10,19 +10,22 @@ from App.dependency import get_current_user
 from App.schemas.documents import DocumentCreate,DocumentResponse,DocumentVersionResponse,DocumentUpdate
 from App.models.Documents import Document
 from App.models.Versions import DocumentVersion
+from App.models.User import User
 from App.utils.filehandler import save_file
 
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
 templates = Jinja2Templates(directory="App/templates")
 
-#Getting all the documents..
+# Getting index page
 @router.get("/")
 def documents_page(
     request: Request,
+    db: Session = Depends(get_db),
     user_id: int = Depends(get_current_user)
 ):
-    return templates.TemplateResponse("index.html", {"request": request})
+    username = db.query(User).filter(User.id == user_id).first().Username
+    return templates.TemplateResponse("index.html", {"request": request, "username": username})
 
 # Creating a Document 
 @router.post("/add")

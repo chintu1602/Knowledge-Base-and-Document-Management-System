@@ -79,9 +79,41 @@ body {
     box-shadow: 0 10px 25px rgba(99,102,241,0.45);
 }
 
-.sidebar .logout {
+.sidebar .foot {
     margin-top: auto;
+}
+
+.sidebar .foot button {
+    width: 100%;
+}
+
+.sidebar .logout {
+    width: 100%;
     background: linear-gradient(90deg, #ef4444, #f87171);
+    color: white;
+}
+
+/* ===== USER PROFILE ===== */
+.user-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;   /* ✅ center horizontally */
+    gap: 10px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    width: 100%;
+    background: lightslategray;
+}
+
+.user-avatar {
+    font-size: 18px;
+    color: white;
+}
+
+.user-name {
+    font-size: 15px;
+    font-weight: 600;
     color: white;
 }
 

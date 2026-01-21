@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <title>Document Router</title>
 <link rel="stylesheet" href="/static/docs.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 <body>
 
@@ -17,7 +18,16 @@
     <button id="documents-btn" onclick="showSection('documents', 'documents-btn'); loadDocuments()">All Documents</button>
     <button id="search-btn" onclick="showSection('search', 'search-btn')">Search by Tag</button>
     <button id="versions-btn" onclick="showSection('versions', 'versions-btn')">All Versions</button>
-    <button class="logout" onclick="logout()">Logout</button>
+    
+    <div class="foot">
+        <div class="user-profile">
+            <div class="user-avatar"><i class="fa fa-user-circle-o"></i></div>
+            <span class="user-name">{{ username }}</span>
+        </div>
+
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+    
 </div>
 
 <div class="main">
