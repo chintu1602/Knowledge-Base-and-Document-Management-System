@@ -28,7 +28,7 @@ def register(username: str = Form(...), password: str = Form(...), db: Session =
     )
     db.add(new_user)
     db.commit()
-    return RedirectResponse(url="/auth/", status_code=303)
+    return {'message': 'User registered successfully'}
 
 #Userlogin and token giving
 @router.post("/login")

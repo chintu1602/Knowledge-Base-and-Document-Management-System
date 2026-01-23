@@ -61,7 +61,7 @@ def create_document(
     db.add(version)
     db.commit()
 
-    return RedirectResponse(url="/documents/", status_code=status.HTTP_302_FOUND)
+    return {"message": "Document uploaded successfully."}
 
 #uploading newer version of existing document..
 @router.post("/{document_id}/versions")
@@ -99,7 +99,7 @@ def upload_new_version(
     db.add(new_version)
     db.commit()
 
-    return RedirectResponse(url="/documents/", status_code=status.HTTP_302_FOUND)
+    return {"message": "New version uploaded successfully."}
 
 #Tag based searching ...
 @router.get("/tag_search",response_model=list[DocumentResponse])
@@ -117,10 +117,7 @@ def list_doc_viatag(tag:str= Query(...),db:Session=Depends(get_db),user_id:int=D
         .order_by(Document.created_at.desc())
         .all()
     )
-   if documents:
-       return documents
-   else:
-       raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="not found.. ")
+   return documents
 
 
 #Getting all the documents..
@@ -267,7 +264,7 @@ def update_document(
         document.tag = data.tag
 
     db.commit()
-    return Response(status_code=status.HTTP_204_NO_CONTENT)
+    return {"message": "Document updated successfully."}
 
 
 #Deleting a document..
@@ -293,6 +290,5 @@ def delete_document(
     # 2 Delete document
     db.delete(document)
     db.commit()
-    
-    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
+    return {"message": "Document deleted successfully."}
