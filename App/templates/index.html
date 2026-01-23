@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Document Router</title>
+<title>Documents</title>
 <link rel="stylesheet" href="/static/docs.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
@@ -15,9 +15,9 @@
     </div>
 
     <button id="upload-btn" class="active" onclick="showSection('upload', 'upload-btn')">Upload Document</button>
-    <button id="documents-btn" onclick="showSection('documents', 'documents-btn'); loadDocuments()">All Documents</button>
+    <button id="documents-btn" onclick="showSection('documents', 'documents-btn')">All Documents</button>
     <button id="search-btn" onclick="showSection('search', 'search-btn')">Search by Tag</button>
-    <button id="versions-btn" onclick="showSection('versions', 'versions-btn')">All Versions</button>
+    <button id="versions-btn" onclick="showSection('versions', 'versions-btn')">Versions</button>
     
     <div class="foot">
         <div class="user-profile">
@@ -62,14 +62,6 @@
             </tbody>
         </table>
     </div>
-    <div id="versionUpload" style="display:none">
-        <h3>Upload New Version</h3>
-        <form id="versionForm" method="post" enctype="multipart/form-data">
-            <input type="number" id="document_id" value="" readonly>
-            <input type="file" name="file" required>
-            <button type="submit" class="action-btn btn-primary">Upload</button>
-        </form>
-    </div>
     <div id="updateDoc" style="display:none">
         <h3>Update Document</h3>
         <form id="updateForm" onsubmit="update_document(event)">
@@ -95,6 +87,8 @@
                 <th>Title</th>
                 <th>Description</th>
                 <th>Tags</th>
+                <th>Versions</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -104,22 +98,33 @@
 </div>
 
 <div id="versions" class="section">
+    <div id="versionsTable" style="display:block">
     <h2>All Versions</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Doc ID</th>
-                <th>Version ID</th>
-                <th>Title</th>
-                <th>Version</th>
-                <th>Date</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- Versions will be taken here dynamically -->
-        </tbody>
-    </table>
+        <table>
+            <thead>
+                <tr>
+                    <th>Doc ID</th>
+                    <th>Version ID</th>
+                    <th>Title</th>
+                    <th>Version</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Versions will be taken here dynamically -->
+            </tbody>
+        </table>
+    </div>
+    <div id="versionUpload" style="display:none">
+        <h3>Upload New Version</h3>
+        <form id="versionForm" method="post" enctype="multipart/form-data">
+            <label for="document_id">Document ID:</label>
+            <input type="number" id="document_id" value="" readonly>
+            <input type="file" name="file" required>
+            <button type="submit" class="action-btn btn-primary">Upload</button>
+        </form>
+    </div>
 </div>
 
 </div>
@@ -132,10 +137,20 @@ function showSection(id, btnId) {
     document.querySelectorAll('.sidebar button').forEach(b => b.classList.remove('active'));
     document.getElementById(btnId).classList.add('active');
 
+    if (id === "documents") {
+        loadDocuments();
+        document.getElementById("docsTable").style.display = "block";
+        document.getElementById("updateDoc").style.display = "none";
+    }
+
     if (id === "search") {
         document.getElementById("searchResults").style.display = "none";
     }
 
+    if (id === "versions") {
+        document.getElementById("versionsTable").style.display = "block";
+        document.getElementById("versionUpload").style.display = "none";
+    }
 }
 
 async function loadDocuments() {
@@ -153,19 +168,20 @@ async function loadDocuments() {
             <td>${doc.description}</td>
             <td>${doc.tag}</td>
             <td>
-                    <button class="action-btn btn-primary" onclick = "add_version(${doc.id})">Add</button>
-                    <button class="action-btn btn-secondary" onclick = "view_versions(${doc.id},'${doc.title}')">View</button>
-                </td>
-                <td>
-                    <button class="action-btn btn-primary" onclick = "edit_document(${doc.id})">Edit</button>
-                    <button class="action-btn btn-danger" onclick = "delete_document(${doc.id})">Delete</button>
-                </td>
+                <button class="action-btn btn-primary" onclick = "add_version(${doc.id})">Add</button>
+                <button class="action-btn btn-secondary" onclick = "view_versions(${doc.id},'${doc.title}')">View</button>
+            </td>
+            <td>
+                <button class="action-btn btn-primary" onclick = "edit_document(${doc.id})">Edit</button>
+                <button class="action-btn btn-danger" onclick = "delete_document(${doc.id})">Delete</button>
+            </td>
         </tr>`;
     });
 }
 
 function add_version(docId){
-    document.getElementById("docsTable").style.display = "none";
+    showSection("versions", "versions-btn");
+    document.getElementById("versionsTable").style.display = "none";
     const form = document.getElementById("versionForm");
     form.action = `/documents/${docId}/versions`;
     document.getElementById("document_id").value = docId;
@@ -198,6 +214,7 @@ async function view_versions(docId, docTitle) {
 }
 
 function edit_document(docId){
+    showSection("documents", "documents-btn");
     document.getElementById("docsTable").style.display = "none";
     document.getElementById("updateDoc").style.display = "block";
     document.getElementById("doc_id").value = docId;
@@ -272,6 +289,14 @@ async function searchByTag() {
             <td>${doc.title}</td>
             <td>${doc.description}</td>
             <td>${doc.tag}</td>
+            <td>
+                <button class="action-btn btn-primary" onclick = "add_version(${doc.id})">Add</button>
+                <button class="action-btn btn-secondary" onclick = "view_versions(${doc.id},'${doc.title}')">View</button>
+            </td>
+            <td>
+                <button class="action-btn btn-primary" onclick = "edit_document(${doc.id})">Edit</button>
+                <button class="action-btn btn-danger" onclick = "delete_document(${doc.id})">Delete</button>
+            </td>
         </tr>`;
     });
 
