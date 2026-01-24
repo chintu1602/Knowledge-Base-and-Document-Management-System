@@ -39,7 +39,7 @@
         <input type="text" placeholder="Title" name="title" required>
         <textarea placeholder="Description" name="description" required></textarea>
         <input type="text" placeholder="Tags (comma separated)" name="tag">
-        <input type="file" name="file" required>
+        <input type="file" name="file" accept = ".pdf, .doc, .docx, .txt" required>
         <button type="submit" class="action-btn btn-primary">Upload</button>
     </form>
 </div>
@@ -122,7 +122,7 @@
         <form id="versionForm" enctype="multipart/form-data" onsubmit="upload_version(event)">
             <label for="document_id">Document ID:</label>
             <input type="number" id="document_id" value="" readonly>
-            <input type="file" name="file" required>
+            <input type="file" name="file" accept = ".pdf, .doc, .docx, .txt" required>
             <button type="submit" class="action-btn btn-primary">Upload</button>
         </form>
     </div>
