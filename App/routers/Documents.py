@@ -37,6 +37,13 @@ def create_document(
     db: Session = Depends(get_db),
     user_id: int = Depends(get_current_user)
 ):
+    if db.query(Document).filter(
+        Document.title == title,
+        Document.description == description,
+        Document.owner_id == user_id
+    ).first():
+        raise HTTPException(status_code=400, detail="Document already exists with this title.")
+    
     # Save file
     file_path,file_name = save_file(file)
 
@@ -255,6 +262,14 @@ def update_document(
 
     if not document:
         raise HTTPException(status_code=404, detail="Document not found")
+    
+    if db.query(Document).filter(
+        Document.title == data.title,
+        Document.description == data.description,
+        Document.id != document_id,
+        Document.owner_id == user_id,
+    ).first():
+        raise HTTPException(status_code=400, detail="Document already exists with this title and description.")
 
     if data.title is not None:
         document.title = data.title
